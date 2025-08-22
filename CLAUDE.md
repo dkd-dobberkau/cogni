@@ -35,11 +35,15 @@ pip install pytest pytest-asyncio black isort mypy ruff
 
 ### Run the Application
 ```bash
-# Start the FastAPI server
+# Using the CLI
+cogni serve --reload
+
+# Using uvicorn directly
 uvicorn cogni.api.main:app --reload --host 0.0.0.0 --port 8000
 
-# Or if running the architecture file directly
-python semantic-cms-architecture.py
+# Using Make commands
+make dev  # development mode with reload
+make run  # production mode
 ```
 
 ### Testing
@@ -196,12 +200,36 @@ Currently, the `semantic-cms-architecture.py` file contains a complete reference
 - Policy enforcement across operations
 - Performance under load
 
+## CLI Usage
+
+The `cogni` command-line tool provides easy project management:
+
+```bash
+# Initialize a new repository
+cogni init [data_path]
+
+# Show repository status
+cogni status [data_path]
+
+# Describe a content model
+cogni describe model_name [data_path]
+
+# Start the API server
+cogni serve --host 0.0.0.0 --port 8000 --reload
+```
+
+## Example Usage
+
+See the `examples/` directory for comprehensive usage examples:
+- `basic_usage.py` - Core functionality demonstration
+- `ai_agent_integration.py` - AI agent using MCP interface
+
 ## Next Implementation Steps
 
-Based on current status, prioritize:
-1. Create proper package structure (`cogni/` directory hierarchy)
-2. Split `semantic-cms-architecture.py` into modular components
+Based on current modular structure:
+1. ✅ Create proper package structure (`cogni/` directory hierarchy)
+2. ✅ Split `semantic-cms-architecture.py` into modular components
 3. Add comprehensive test coverage
 4. Implement actual ML model for policy decisions
 5. Add authentication and user context management
-6. Create example AI agent integrations
+6. ✅ Create example AI agent integrations

@@ -1,0 +1,39 @@
+{
+  "name": "example_model",
+  "version": "1.0",
+  "fields": [
+    {
+      "name": "id",
+      "data_type": "string",
+      "semantic_type": "unique_identifier",
+      "privacy_level": "internal",
+      "business_rules": [
+        "required",
+        "unique"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Unique record identifier"
+    },
+    {
+      "name": "title",
+      "data_type": "string",
+      "semantic_type": "display_name",
+      "privacy_level": "public",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Record title"
+    }
+  ],
+  "relationships": {},
+  "governance_rules": {
+    "retention_period": "1_year"
+  },
+  "created_at": "2025-08-22 10:35:00.573250",
+  "updated_at": "2025-08-22 10:35:00.573253"
+}

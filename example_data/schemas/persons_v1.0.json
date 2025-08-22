@@ -1,0 +1,65 @@
+{
+  "name": "persons",
+  "version": "1.0",
+  "fields": [
+    {
+      "name": "id",
+      "data_type": "string",
+      "semantic_type": "unique_identifier",
+      "privacy_level": "internal",
+      "business_rules": [
+        "required",
+        "unique"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Person ID"
+    },
+    {
+      "name": "name",
+      "data_type": "string",
+      "semantic_type": "personal_identifier",
+      "privacy_level": "sensitive",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Full name"
+    },
+    {
+      "name": "email",
+      "data_type": "string",
+      "semantic_type": "contact_information",
+      "privacy_level": "sensitive",
+      "business_rules": [
+        "unique"
+      ],
+      "validation_patterns": [
+        "email_format"
+      ],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Email address"
+    },
+    {
+      "name": "department",
+      "data_type": "string",
+      "semantic_type": "organizational_data",
+      "privacy_level": "internal",
+      "business_rules": [],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Department name"
+    }
+  ],
+  "relationships": {},
+  "governance_rules": {
+    "retention_period": "7_years"
+  },
+  "created_at": "2025-08-22 10:37:15.928161",
+  "updated_at": "2025-08-22 10:37:15.928164"
+}
