@@ -1,6 +1,97 @@
-# Cogni - AI-Native Semantic Content Management System
+# 🧠 Cogni - AI-Native Semantic Content Management System
 
-Cogni is an intelligent content management system that combines semantic metadata with ML-powered governance policies. Unlike traditional CMS platforms, Cogni embeds rich semantic information directly into the data layer and provides standardized AI agent access through the Model Context Protocol (MCP).
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111.0-green.svg)](https://fastapi.tiangolo.com)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> **Cogni is a revolutionary AI-native content management system that combines semantic intelligence with adaptive governance. Unlike traditional CMS platforms, Cogni embeds rich semantic metadata directly into the data layer and uses ML-powered policies for intelligent content governance.**
+
+## 🌟 Features
+
+### 🧠 **Semantic Intelligence**
+- **Rich Metadata**: Every field understands its semantic meaning, privacy level, and business rules
+- **Self-Describing Data**: Content models with embedded governance and validation
+- **Privacy-Aware**: Automatic field-level privacy classification and enforcement
+
+### 🤖 **AI-Native Architecture**
+- **MCP Integration**: Model Context Protocol for standardized AI agent access
+- **Intelligent Governance**: ML-powered policy decisions with confidence scoring
+- **Semantic Queries**: AI agents understand content structure and relationships
+
+### 🛡️ **Enterprise Governance**
+- **Policy Engine**: Context-aware access control with audit trails
+- **Business Rules**: Automated validation and compliance enforcement
+- **Analytics**: Real-time monitoring of content, policies, and performance
+
+### ⚡ **Developer Experience**
+- **FastAPI Backend**: Modern async Python web framework
+- **CLI Tools**: Command-line interface for repository management
+- **Interactive Docs**: Auto-generated API documentation
+- **Modular Design**: Clean, extensible architecture
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/cogni.git
+cd cogni
+
+# Set up development environment
+make install-dev
+
+# Initialize a repository
+cogni init ./my_cms_data
+
+# Start the development server
+make dev
+```
+
+The API will be available at `http://localhost:8000` with interactive documentation at `/docs`.
+
+### Example: Blog Content Model
+
+```python
+from cogni import SemanticRepository, ContentModel, SemanticField
+from datetime import datetime
+
+# Create semantic blog model
+blog_model = ContentModel(
+    name="blog_posts",
+    version="1.0",
+    fields=[
+        SemanticField(
+            name="title",
+            data_type="string",
+            semantic_type="display_name",
+            privacy_level="public",
+            business_rules=["required", "max_length:200"],
+            description="Blog post title"
+        ),
+        SemanticField(
+            name="author_email",
+            data_type="string", 
+            semantic_type="contact_information",
+            privacy_level="sensitive",  # Automatically protected
+            business_rules=["required"],
+            validation_patterns=["email_format"],
+            description="Author email (not displayed publicly)"
+        )
+        # ... more fields
+    ],
+    governance_rules={
+        "retention_period": "5_years",
+        "moderation_required": True
+    },
+    created_at=datetime.now(),
+    updated_at=datetime.now()
+)
+
+# Register with repository
+repo = SemanticRepository("./data")
+repo.register_content_model(blog_model)
+```
 
 ## 🏗️ Architecture
 
@@ -14,151 +105,105 @@ ML-Powered Policy Layer ←→ Analytics Layer
 Semantic Parquet Repository (self-describing data)
 ```
 
-## 🚀 Quick Start
+### Core Components
 
-### Prerequisites
+- **🗄️ SemanticRepository**: Parquet-based storage with DuckDB query engine
+- **🛡️ MLPolicyEngine**: Intelligent governance with context-aware decisions
+- **🤖 MCPInterface**: Standardized AI agent integration
+- **📊 AnalyticsEngine**: Real-time monitoring and insights
 
-- Python 3.9+
-- Git
+## 📖 Documentation
 
-### Installation
+- **[Getting Started Guide](examples/basic_usage.py)** - Complete workflow example
+- **[AI Agent Integration](examples/ai_agent_integration.py)** - MCP interface demo
+- **[Blog System Demo](demo_blog_system.py)** - Full semantic CMS example
+- **[API Documentation](http://localhost:8000/docs)** - Interactive API docs (when running)
 
-```bash
-# Clone the repository
-git clone <repository-url>
-cd cogni
+## 🛠️ Development
 
-# Set up development environment
-make install-dev
-
-# Copy environment configuration
-cp .env.example .env
-
-# Start the development server
-make dev
-```
-
-The API will be available at `http://localhost:8000` with interactive documentation at `http://localhost:8000/docs`.
-
-## 📋 Development Commands
+### Commands
 
 ```bash
-# Install dependencies
-make install-dev
+# Setup
+make install-dev      # Install development dependencies
+make setup            # Complete development setup
 
-# Run tests
-make test
-make test-cov  # with coverage
+# Development  
+make dev              # Start development server with auto-reload
+make format           # Format code with black and isort
+make lint             # Run code quality checks
+make type-check       # Run type checking with mypy
 
-# Code quality
-make format    # format code
-make lint      # check code quality
-make type-check # run type checker
+# Testing
+make test             # Run test suite
+make test-cov         # Run tests with coverage
 
-# Development server
-make dev       # with auto-reload
-make run       # production mode
+# Repository Management
+cogni init [path]     # Initialize new repository
+cogni status [path]   # Show repository status
+cogni describe model  # Show model metadata
+cogni serve          # Start API server
 ```
 
-## 🏛️ Core Components
+### Project Structure
 
-### Semantic Repository
-- **Parquet-based storage** with embedded semantic metadata
-- **DuckDB query engine** for high-performance analytics
-- **Automatic schema validation** based on semantic rules
+```
+cogni/
+├── repository/          # Semantic data storage layer
+├── policy/             # ML-powered governance engine  
+├── mcp/               # AI agent interface
+├── analytics/         # Monitoring and insights
+├── api/              # FastAPI application
+├── models/           # Data models and schemas
+└── cli.py           # Command-line interface
 
-### Policy Engine
-- **ML-powered governance** with confidence scoring
-- **Context-aware decisions** based on user, operation, and data
-- **Audit trails** for compliance and pattern analysis
-
-### MCP Interface
-- **Standardized AI agent access** through Model Context Protocol
-- **Capability discovery** for intelligent automation
-- **Governance integration** with all operations
-
-### Analytics Engine
-- **Real-time monitoring** of system health and performance
-- **Policy effectiveness tracking** and optimization insights
-- **Content evolution analysis** and growth patterns
-
-## 📊 Example Usage
-
-### Register a Content Model
-
-```python
-from cogni.models.content_model import ContentModel
-from cogni.models.semantic_field import SemanticField
-
-person_model = ContentModel(
-    name="persons",
-    version="1.0",
-    fields=[
-        SemanticField(
-            name="email",
-            data_type="string",
-            semantic_type="contact_information",
-            privacy_level="sensitive",
-            business_rules=["required", "unique"],
-            validation_patterns=["email_format"],
-            description="Primary email address"
-        )
-    ],
-    relationships={},
-    governance_rules={"retention_period": "7_years"},
-    created_at=datetime.now(),
-    updated_at=datetime.now()
-)
+examples/             # Usage examples and demos
+tests/               # Test suite
+docs/               # Additional documentation
 ```
 
-### Query with Governance
+## 🎯 Use Cases
 
-```python
-# All queries automatically go through policy evaluation
-result = await mcp_interface.execute_capability(
-    "query_semantic_data",
-    {"query": "SELECT * FROM persons WHERE email LIKE '%@company.com'"},
-    user_context="analyst_user"
-)
-```
+### Content Management
+- **Intelligent Blogging**: Semantic blog posts with automatic governance
+- **Documentation Systems**: Self-organizing knowledge bases
+- **Media Libraries**: AI-searchable content with metadata extraction
 
-## 🛡️ Security & Governance
+### AI Integration  
+- **Content Automation**: AI agents that understand content structure
+- **Smart Recommendations**: Context-aware content suggestions
+- **Compliance Monitoring**: Automated governance and audit trails
 
-- **Field-level privacy controls** (public, internal, sensitive, restricted)
-- **Automated policy enforcement** with ML-powered decision making
-- **Comprehensive audit logging** for compliance requirements
-- **Context-aware permissions** based on user, operation, and data sensitivity
+### Enterprise Solutions
+- **Data Governance**: Field-level privacy and business rule enforcement
+- **Multi-tenant Systems**: Semantic isolation with shared infrastructure  
+- **Analytics Platforms**: Self-describing data for intelligent insights
 
-## 📈 Development Roadmap
+## 🔬 Technical Highlights
 
-- [x] **Phase 1**: Core Repository Foundation
-- [ ] **Phase 2**: Policy & Governance Engine  
-- [ ] **Phase 3**: MCP Interface Layer
-- [ ] **Phase 4**: Analytics & Observability
-- [ ] **Phase 5**: Complete FastAPI Integration
+### Semantic Metadata
+Every field includes rich metadata:
+- **Semantic Type**: `personal_identifier`, `contact_information`, `temporal_marker`, etc.
+- **Privacy Level**: `public`, `internal`, `sensitive`, `restricted`
+- **Business Rules**: `required`, `unique`, `min_length:N`, `max_length:N`
+- **Validation Patterns**: `email_format`, custom regex patterns
+- **Governance Rules**: Retention policies, deletion cascades, moderation rules
 
-## 🧪 Testing
+### AI-First Design
+- **MCP Protocol**: Standardized interface for AI agent integration
+- **Capability Discovery**: AI agents can introspect available operations
+- **Context-Aware Policies**: ML-powered decisions based on user, operation, and data
+- **Semantic Queries**: AI-friendly query suggestions and validation
 
-```bash
-# Run all tests
-make test
-
-# Run specific test categories
-pytest tests/unit/           # Unit tests
-pytest tests/integration/    # Integration tests
-pytest tests/performance/    # Performance tests
-
-# Run with coverage
-make test-cov
-```
-
-## 📚 Documentation
-
-- [API Documentation](http://localhost:8000/docs) - Interactive Swagger UI
-- [Architecture Guide](docs/architecture.md) - Detailed system design
-- [Development Guide](docs/development.md) - Contributing guidelines
+### Performance & Scalability
+- **Parquet Storage**: Columnar format optimized for analytics
+- **DuckDB Engine**: Fast OLAP queries with automatic optimization
+- **Async Architecture**: Non-blocking operations with FastAPI
+- **Modular Design**: Horizontally scalable components
 
 ## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -170,12 +215,23 @@ make test-cov
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙋‍♀️ Support
+## 🙋‍♀️ Support & Community
 
-- Create an [issue](https://github.com/cogni-team/cogni/issues) for bug reports or feature requests
-- Join our [discussions](https://github.com/cogni-team/cogni/discussions) for questions and ideas
-- Check out the [documentation](https://docs.cogni.dev) for detailed guides
+- **Issues**: [GitHub Issues](https://github.com/your-username/cogni/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-username/cogni/discussions)
+- **Documentation**: [Full Documentation](https://docs.cogni.dev)
+
+## 🔮 Roadmap
+
+- [ ] **Real ML Models**: Replace rule-based policies with trained models
+- [ ] **Authentication System**: User management and role-based access
+- [ ] **Web UI**: Browser-based content management interface
+- [ ] **Plugin System**: Extensible architecture for custom integrations
+- [ ] **Multi-tenant Support**: Shared infrastructure with tenant isolation
+- [ ] **Advanced Analytics**: Machine learning insights and predictions
 
 ---
 
 **Built with ❤️ for the AI-native future**
+
+> *Cogni represents the next evolution of content management - where intelligence is embedded at every layer, not bolted on afterward.*
