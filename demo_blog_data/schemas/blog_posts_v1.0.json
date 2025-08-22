@@ -1,0 +1,110 @@
+{
+  "name": "blog_posts",
+  "version": "1.0",
+  "fields": [
+    {
+      "name": "id",
+      "data_type": "string",
+      "semantic_type": "unique_identifier",
+      "privacy_level": "internal",
+      "business_rules": [
+        "required",
+        "unique"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Unique blog post identifier"
+    },
+    {
+      "name": "title",
+      "data_type": "string",
+      "semantic_type": "display_name",
+      "privacy_level": "public",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Blog post title"
+    },
+    {
+      "name": "content",
+      "data_type": "string",
+      "semantic_type": "user_generated_content",
+      "privacy_level": "public",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Blog post content"
+    },
+    {
+      "name": "author_name",
+      "data_type": "string",
+      "semantic_type": "personal_identifier",
+      "privacy_level": "public",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Author name"
+    },
+    {
+      "name": "author_email",
+      "data_type": "string",
+      "semantic_type": "contact_information",
+      "privacy_level": "sensitive",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [
+        "email_format"
+      ],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Author email (private)"
+    },
+    {
+      "name": "status",
+      "data_type": "string",
+      "semantic_type": "workflow_state",
+      "privacy_level": "internal",
+      "business_rules": [
+        "required"
+      ],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Publication status"
+    },
+    {
+      "name": "tags",
+      "data_type": "string",
+      "semantic_type": "categorical_data",
+      "privacy_level": "public",
+      "business_rules": [],
+      "validation_patterns": [],
+      "relationship_semantics": null,
+      "cultural_considerations": null,
+      "description": "Post tags"
+    }
+  ],
+  "relationships": {
+    "comments": {
+      "type": "one_to_many",
+      "foreign_key": "post_id"
+    }
+  },
+  "governance_rules": {
+    "retention_period": "5_years",
+    "moderation_required": true
+  },
+  "created_at": "2025-08-22 11:06:06.256584",
+  "updated_at": "2025-08-22 11:06:06.256587"
+}
